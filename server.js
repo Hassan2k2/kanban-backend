@@ -7,12 +7,13 @@ app.use(cors());
 app.use(express.json());
 
 // CONNECT MONGO
+require("dotenv").config();
+
 mongoose
-  mongoose.connect(
-  "mongodb+srv://Hassan:Hassan12345@cluster0.tlvpc1f.mongodb.net/kanbanDB?retryWrites=true&w=majority&appName=Cluster0"
-)
+  .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected"))
   .catch((err) => console.log("MongoDB Error:", err));
+
 
 
 // SCHEMA
